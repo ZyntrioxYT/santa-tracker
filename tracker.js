@@ -4,6 +4,7 @@ const NS = "http://www.w3.org/2000/svg", MIN = 60000;
 const year = new Date().getUTCFullYear();
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London";
 let selected = null, demo = null;
+const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
 const formatters = new Map();
 function formatter(zone,withDate=false) {
   const key=zone+withDate;
@@ -103,12 +104,52 @@ function renderTimeline(t,index){
     row.append(dot,info,state);target.appendChild(row);
   }
 }
+function metrics(t){
+  const fraction=Math.max(0,Math.min(1,(t-start)/(end-start)));
+  const gifts=Math.floor(2400000000*fraction);
+  const pies=Math.floor(125000*fraction);
+  const elves=t<start?1200000:t>=end?0:Math.floor(1200000*(1-fraction)+12000*Math.sin(fraction*Math.PI)**2);
+  for(const [id,value] of [["gifts",gifts],["elves",elves],["pies",pies]]){
+    $(id).textContent=compact.format(value);
+    $(id).title=value.toLocaleString("en-GB")+" (simulated estimate)";
+  }
+}
+function sleighPosition(a,b,t){
+  if(!a)return {lat:85,lon:0,city:null,inTransit:false};
+  if(!b)return {lat:a.lat,lon:a.lon,city:a,inTransit:false};
+  const ratio=Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t)));
+  let delta=b.lon-a.lon;
+  if(delta>180)delta-=360;
+  if(delta< -180)delta+=360;
+  return {lat:a.lat+(b.lat-a.lat)*ratio,lon:((a.lon+delta*ratio+540)%360)-180,city:ratio<.5?a:b,inTransit:ratio>.06&&ratio<.94};
+}
+function coordinate(value,positive,negative){
+  return Math.abs(value).toFixed(1)+"° "+(value>=0?positive:negative);
+}
+function renderIntel(t,prev,next){
+  const position=sleighPosition(prev,next,t),city=position.city,zone=city?.zone??"UTC";
+  $("santaDialogTitle").textContent=city?(position.inTransit?"Sleigh in transit":"Near "+city.name):"North Pole";
+  $("santaWhere").textContent=!prev?"Santa is preparing to depart.":!next?"The route is complete. Santa’s heading home.":"Flying from "+prev.name+" toward "+next.name+".";
+  $("intelCity").textContent=city?.name??"North Pole";
+  $("intelCountry").textContent=city?.country??"Arctic";
+  $("intelLocal").textContent=localTime(t,zone,true);
+  $("intelZone").textContent=zone.replaceAll("_"," ");
+  $("intelCoords").textContent=coordinate(position.lat,"N","S")+", "+coordinate(position.lon,"E","W");
+  $("intelNext").textContent=next?.name??"Home!";
+  $("intelEta").textContent=next?remaining(next.t-t)+" until arrival":"All deliveries complete";
+  $("intelFact").textContent=city?"Local Christmas Eve arrival: "+localTime(city.t,zone,true)+". Time zone "+zone.replaceAll("_"," ")+".":"The journey starts at the first local Christmas Eve night on Earth.";
+}
+function showIntel(){
+  const dialog=$("santaDialog");if(!dialog.open)dialog.showModal();render();
+}
 let lastIndex=-2;
 function render(){
   const t=demo??Date.now(), index=route.findIndex(c=>c.t>t), nextIndex=index===-1?route.length:index;
   const prev=route[nextIndex-1], next=route[nextIndex], count=nextIndex;
+  const position=sleighPosition(prev,next,t);
+  metrics(t);if($("santaDialog").open)renderIntel(t,prev,next);
   $("liveBadge").innerHTML=demo===null?"<i></i> LIVE SIMULATION":"<i></i> DEMO TIME";
-  $("current").textContent=!prev?"Preparing at the North Pole":!next?"Mission complete!":"Near "+prev.name;
+  $("current").textContent=!prev?"Preparing at the North Pole":!next?"Mission complete!":position.inTransit?"Flying to "+next.name:"Near "+position.city.name;
   $("currentTime").textContent=prev?"Last stop: "+prev.country+" • "+localTime(t,prev.zone)+" local time":"First delivery: "+localTime(start,deviceZone,true)+" your time";
   $("next").textContent=next?next.name:"North Pole";
   $("nextTime").textContent=next?remaining(next.t-t)+" to next stop":"Merry Christmas!";
@@ -145,6 +186,11 @@ function init(){
   $("autoButton").onclick=()=>{selected=null;$("citySearch").value="";$("cityResults").replaceChildren();render()};
   $("scrubber").addEventListener("input",e=>{demo=start+(end-start)*Number(e.target.value)/1000;render()});
   $("reset").onclick=live;$("liveButton").onclick=live;
+  $("santaInfo").onclick=showIntel;
+  $("santa").addEventListener("click",showIntel);
+  $("santa").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showIntel()}});
+  $("closeSanta").onclick=()=>$("santaDialog").close();
+  $("santaDialog").addEventListener("click",e=>{if(e.target===$("santaDialog"))$("santaDialog").close()});
   for(let i=0;i<24;i++){
     const flake=document.createElement("div");flake.className="flake";flake.textContent="·";flake.style.cssText=`left:${(i*23.9)%100}%;font-size:${12+i%5*3}px;animation-duration:${10+i%8}s;animation-delay:-${i%14}s`;$("snow").appendChild(flake);
   }
