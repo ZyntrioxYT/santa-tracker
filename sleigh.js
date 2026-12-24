@@ -10,12 +10,17 @@ santaFace.onload=()=>drawSleigh(performance.now()/1000);
 
 const canvas=()=>document.getElementById("sleightv");
 function updateSleigh(t,prev,next,position){
+  const changed=camState.position.activity!==position.activity;
   camState={t,prev,next,position};
+  const chimney=position.activity==="chimney";
+  document.getElementById("camHeading").textContent=chimney?"Rooftop delivery cam":"Santa-facing sleigh view";
+  document.getElementById("camNote").textContent=chimney?"Animated chimney scene · simulated":"AI-generated flight scene with simulated motion";
+  document.getElementById("sleightv").setAttribute("aria-label",chimney?"Animated illustration of Santa climbing down a chimney":"Fictional camera facing Santa in his sleigh");
   const city=position.city;
   document.getElementById("camTime").textContent=localTime(t,city?.zone??"UTC",true);
   document.getElementById("camLoc").textContent=city?city.name+", "+city.country:"North Pole";
   document.getElementById("camStatus").textContent=position.activity==="chimney"?"IN A CHIMNEY":position.activity==="flying"?"FLYING • NEXT: "+next.name.toUpperCase():position.activity==="complete"?"MISSION COMPLETE":"PREPARING FOR TAKEOFF";
-  if(!camMotion&&cameraVisible())drawSleigh(0);
+  if(cameraVisible()&&(changed||!camMotion))drawSleigh(camMotion?performance.now()/1000:0);
 }
 function renderPhotos(city){
   const key=city?.name??"North Pole";
@@ -141,6 +146,7 @@ function drawSleigh(ts){
   const cn=canvas();if(!cn)return;
   const ctx=cn.getContext("2d"),w=cn.width,h=cn.height;
   const t=camMotion?ts:0;
+  if(camState.position.activity==="chimney"){drawChimney(ctx,w,h,t);return;}
   if(!santaFace.complete||!santaFace.naturalWidth){
     ctx.fillStyle="#071a2c";ctx.fillRect(0,0,w,h);
     ctx.fillStyle="#ffe4a1";ctx.font="bold 24px system-ui";ctx.textAlign="center";
@@ -170,4 +176,122 @@ function drawSleigh(ts){
   vignette.addColorStop(0,"#00000000");
   vignette.addColorStop(1,"#00000030");
   ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+}
+
+// An original, looping, animated rooftop scene. Santa really moves relative to
+// the chimney; no photographic pan or extra video download is needed.
+function rounded(ctx,x,y,w,h,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function drawChimneySanta(ctx,x,y,phase,t){
+  ctx.save();ctx.translate(x,y);
+  const sway=Math.sin(t*3)*1.8;
+  ctx.rotate(sway*Math.PI/180);
+  // Sack, boots, trousers and coat.
+  ctx.save();ctx.translate(-47,-15);ctx.rotate(-.16);
+  fillEllipse(ctx,0,0,39,47,"#754b31");
+  fillEllipse(ctx,-6,-8,29,34,"#9b6845");
+  rounded(ctx,-10,-51,20,14,6,"#c6a06c");
+  ctx.restore();
+  for(const side of [-1,1]){
+    rounded(ctx,side*20-13,42,26,44,9,"#a72c39");
+    rounded(ctx,side*20-15,76,29,19,6,"#211f29");
+    rounded(ctx,side*20-15,72,29,9,3,"#e8e7d9");
+  }
+  fillEllipse(ctx,0,13,49,48,"#8a1830");
+  fillEllipse(ctx,-3,9,43,43,"#c73541");
+  rounded(ctx,-4,-26,8,77,4,"#efeee7");
+  rounded(ctx,-43,28,86,14,5,"#292631");
+  rounded(ctx,-10,26,20,18,4,"#e9bb64");
+  rounded(ctx,-5,31,10,8,2,"#292631");
+  rounded(ctx,-40,48,80,13,6,"#f0eee3");
+  for(const side of [-1,1]){
+    ctx.save();ctx.translate(side*36,-17);ctx.rotate(side*(.33+Math.sin(t*4+side)*.13));
+    rounded(ctx,-13,-3,26,55,13,"#b72b3d");
+    rounded(ctx,-14,35,28,11,5,"#f2eee2");
+    fillEllipse(ctx,0,49,14,13,"#292b34");
+    ctx.restore();
+  }
+  // Face and swept fluffy beard.
+  fillEllipse(ctx,0,-48,36,38,"#e0ded4");
+  fillEllipse(ctx,0,-54,28,26,"#edbb91");
+  fillEllipse(ctx,-25,-52,8,9,"#df9a7a");fillEllipse(ctx,25,-52,8,9,"#df9a7a");
+  fillEllipse(ctx,-10,-59,3,4,"#302930");fillEllipse(ctx,10,-59,3,4,"#302930");
+  fillEllipse(ctx,0,-49,8,6,"#d48876");
+  fillEllipse(ctx,-11,-39,19,13,"#fff5e6");fillEllipse(ctx,11,-39,19,13,"#fff5e6");
+  fillEllipse(ctx,0,-25,27,24,"#f3eee0");fillEllipse(ctx,-15,-28,15,18,"#fff8eb");fillEllipse(ctx,15,-29,15,17,"#fff8eb");
+  // Red hat with a distinct folded shape.
+  path(ctx,[[-33,-71],[-22,-104],[4,-121],[27,-101],[43,-78],[17,-85]],"#9d2034");
+  path(ctx,[[-32,-72],[-18,-101],[3,-114],[19,-96],[26,-77]],"#d04043");
+  rounded(ctx,-34,-82,68,15,7,"#fff4e8");
+  fillEllipse(ctx,39,-78,11,11,"#fff5e7");
+  ctx.restore();
+}
+function drawChimney(ctx,w,h,t){
+  // Roof camera looks across a winter village at a close brick chimney.
+  drawSky(ctx,w,h,t,53);
+  const horizon=245;
+  for(let i=0;i<11;i++){
+    const x=i*92-30,y=horizon+24+rnd(i+150)*77,bw=62+rnd(i+85)*30;
+    const bh=50+rnd(i+43)*53;
+    ctx.fillStyle="#18313f";ctx.fillRect(x,y-bh,bw,bh);
+    path(ctx,[[x-10,y-bh],[x+bw*.5,y-bh-39],[x+bw+10,y-bh]],"#506879");
+    path(ctx,[[x-10,y-bh],[x+bw*.5,y-bh-39],[x+bw+10,y-bh],[x+bw-2,y-bh-1],[x+bw*.5,y-bh-30],[x+3,y-bh]],"#d7e4e6");
+    for(let j=0;j<2;j++){
+      ctx.fillStyle="#ffcf85";ctx.fillRect(x+13+j*32,y-bh+15,13,16);
+      ctx.fillStyle="#9f7459";ctx.fillRect(x+18+j*32,y-bh+15,2,16);
+    }
+  }
+  const roof=ctx.createLinearGradient(0,260,0,h);roof.addColorStop(0,"#9eb6c7");roof.addColorStop(1,"#425d70");
+  path(ctx,[[0,365],[w*.44,220],[w,340],[w,h],[0,h]],roof);
+  // Light snow-covered slates.
+  ctx.save();ctx.beginPath();ctx.moveTo(0,365);ctx.lineTo(w*.44,220);ctx.lineTo(w,340);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.clip();
+  for(let y=260;y<h;y+=26){
+    ctx.strokeStyle="#344f65";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+    for(let x=(y%52)*2-60;x<w;x+=75){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+15,y+26);ctx.stroke()}
+  }
+  ctx.restore();
+  path(ctx,[[0,354],[w*.44,212],[w,330],[w,345],[w*.44,229],[0,372]],"#d5e5e8");
+  // Chimney. The rear face is drawn first and the front rim occludes Santa.
+  const x=450,top=274,cw=134,ch=165;
+  fillEllipse(ctx,x+10,top+ch-8,111,19,"#29445480");
+  path(ctx,[[x-cw/2,top],[x+cw/2,top],[x+cw/2+27,top-19],[x-cw/2+23,top-19]],"#c17362");
+  path(ctx,[[x+cw/2,top],[x+cw/2+27,top-19],[x+cw/2+27,top+ch-18],[x+cw/2,top+ch]],"#713f46");
+  rounded(ctx,x-cw/2-7,top-18,cw+37,15,5,"#d6d9d1");
+  fillEllipse(ctx,x+11,top-10,53,13,"#201e2c");
+  // Santa descends and re-emerges in a repeating seven-second cycle. The
+  // easing holds near the top long enough to see him even on a tiny phone.
+  const p=camMotion?(t%7.5)/7.5:.11;
+  let depth;
+  if(p<.22)depth=0;
+  else if(p<.48)depth=(1-Math.cos((p-.22)/.26*Math.PI))/2;
+  else if(p<.69)depth=1;
+  else depth=(1+Math.cos((p-.69)/.31*Math.PI))/2;
+  ctx.save();ctx.beginPath();ctx.rect(0,0,w,top+4);ctx.clip();
+  drawChimneySanta(ctx,x+9,top-100+depth*230,p,t);
+  ctx.restore();
+  // Brick front wall, warm mortar, snow lip. Covers Santa as he drops inside.
+  ctx.fillStyle="#774146";ctx.fillRect(x-cw/2,top,cw,ch);
+  for(let row=0;row<8;row++){
+    for(let col=-1;col<5;col++){
+      const bx=x-cw/2+col*44+(row%2?22:0), left=Math.max(bx+2,x-cw/2+2),right=Math.min(bx+42,x+cw/2-2);
+      if(right>left)rounded(ctx,left,top+row*20+2,right-left,17,2,["#9c514c","#a95c50","#7c4549","#af6858"][Math.floor(rnd(row*11+col+33)*4)]);
+    }
+  }
+  rounded(ctx,x-cw/2-8,top-3,cw+16,15,4,"#914f4b");
+  rounded(ctx,x-cw/2-8,top-8,cw+16,8,4,"#f0eee4");
+  // A handful of drifting snowflakes and visible fairy lights.
+  for(let i=0;i<48;i++){
+    const xx=((rnd(i+392)*(w+80)-t*(13+i%7*2))%(w+80)+(w+80))%(w+80)-40;
+    const yy=((rnd(i+622)*h+t*(10+i%4*6))%h);
+    ctx.globalAlpha=.24+rnd(i+288)*.5;fillEllipse(ctx,xx,yy,1+i%3*.8,1+i%3*.8,"#fff9ef");
+  }
+  ctx.globalAlpha=1;
+  ctx.strokeStyle="#203e37";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,425);ctx.quadraticCurveTo(w/2,500,w,425);ctx.stroke();
+  for(let i=0;i<20;i++){
+    const lx=i*w/19,u=i/19,ly=425+150*u*(1-u);
+    const col=["#ffb64e","#e95b60","#7ddeac","#f7df83"][i%4];
+    ctx.shadowColor=col;ctx.shadowBlur=12;fillEllipse(ctx,lx,ly+8,4.5,7,col);
+  }
+  ctx.shadowBlur=0;
 }

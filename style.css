@@ -300,3 +300,8 @@ main{flex:1;min-height:0;grid-template-rows:minmax(clamp(240px,calc(100dvh - 205
 #current[data-activity="flying"]{color:#a6efc3}
 #current[data-activity="complete"]{color:#ffdf96}
 .maphead>div:first-child{min-width:0;overflow-wrap:anywhere}
+
+/* Clearly distinguish stationary delivery stops from the flying Santa marker. */
+#santaHouseMarker{pointer-events:auto}
+#santaHouseMarker text{font-family:system-ui,-apple-system,sans-serif;letter-spacing:.5px}
+#santa[data-activity="chimney"]>circle:nth-child(2){fill:#ffd688;opacity:.32}

@@ -218,6 +218,11 @@ function render(){
   const heading=santaActivity(position,next);
   if($("current").textContent!==heading)$("current").textContent=heading;
   $("current").dataset.activity=position.activity;
+  const inHouse=position.activity==="chimney";
+  $("santa").dataset.activity=position.activity;
+  $("santaFlyingMarker").setAttribute("visibility",inHouse?"hidden":"visible");
+  $("santaHouseMarker").setAttribute("visibility",inHouse?"visible":"hidden");
+  $("santa").setAttribute("aria-label",inHouse?"Santa is in a chimney in "+position.city.name+". Open location details":"Open Santa’s live location details");
   $("currentTime").textContent=prev?"Last stop: "+prev.country+" • "+localTime(t,prev.zone)+" local time":"First delivery: "+localTime(start,deviceZone,true)+" your time";
   $("next").textContent=next?next.name:"North Pole";
   $("nextTime").textContent=next?remaining(next.t-t)+" to next stop":"Merry Christmas!";
