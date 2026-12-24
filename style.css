@@ -103,3 +103,82 @@ footer{grid-column:1/-1;grid-row:4;flex-shrink:0;margin:0;font-size:10px;line-he
 @media(min-width:1200px) and (orientation:landscape){.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.stats article{padding:9px}.stats article>span{font-size:9px;letter-spacing:.4px}.stats strong{font-size:clamp(18px,2.2vw,29px)}.stats small{font-size:10px}}
 @media(max-width:480px) and (orientation:portrait){.stats article{padding:5px 6px}.stats strong{font-size:18px}.stats article>span{font-size:7.5px;letter-spacing:0}.stats small{font-size:8px}.stats .bar{margin:5px 0 2px}.mapfoot{gap:5px}.mapfoot button{font-size:8px;padding:5px 6px}.mapfoot .legend{width:7px;height:7px;margin-right:2px}.intel-grid strong{font-size:15px}}
 @media(max-height:520px) and (orientation:landscape){.stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.stats article{padding:4px}.stats article>span{font-size:7px;letter-spacing:0}.stats strong{font-size:15px}.stats .bar{height:4px}}
+
+/* Christmas edition: a map-first layout, especially for iPad Safari with toolbars. */
+:root{--bg:#071b22;--panel:#12342d;--line:#3c6957;--gold:#ffe4a1;--mint:#99f0b7;--muted:#b5cec6;--red:#e76b70}
+body{background:radial-gradient(ellipse at top left,#194d3d 0%,#0a2029 42%,#06151d 100%)}
+header{position:relative;min-height:0;padding-top:10px;padding-bottom:14px}
+.brand{letter-spacing:-.6px}.brand .logo{font-size:30px}.brand span:not(.logo){color:#ffe0a1}.brand small{color:#9bd5ad}
+.holiday-lights{position:absolute;bottom:2px;left:18px;right:18px;height:6px;border-top:1px solid #6c8c77;
+background:radial-gradient(ellipse at 12px 1px,#ff746b 0 2px,transparent 4px) 0 0/64px 6px,radial-gradient(ellipse at 28px 1px,#ffdf8e 0 2px,transparent 4px) 0 0/64px 6px,radial-gradient(ellipse at 44px 1px,#8ee9bd 0 2px,transparent 4px) 0 0/64px 6px,radial-gradient(ellipse at 60px 1px,#c3b2ff 0 2px,transparent 4px) 0 0/64px 6px;filter:drop-shadow(0 0 3px #ffe4a168);pointer-events:none}
+.badge{border-color:#5d916d;background:#173c2f;color:#bcf5c6}
+main{grid-template-columns:minmax(0,1fr) minmax(230px,29%);grid-template-rows:minmax(0,1fr) auto auto;gap:9px;padding-top:5px}
+.mapcard{grid-column:1;grid-row:1;border-color:#53846c;background:linear-gradient(135deg,#164138,#102f34)}
+.maphead{padding:8px 13px}.maphead h2{font-size:clamp(18px,2.4vw,27px);margin:4px 0}.maphead .eyebrow{color:#ffe4a1}
+.mapwrap{background:#092332;min-height:0;flex:1}
+#map{width:100%;height:100%;min-height:0}
+.mapfoot{padding:6px 10px;gap:9px}
+button.ghost{background:#1a4339;border-color:#487762;color:#e2f4e8}
+#focusSanta[aria-pressed=true]{background:#ffe4a1;color:#123}
+.rightcol{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;min-width:0;gap:8px}
+.countdown{min-width:0;flex:0 0 auto;padding:11px 14px;border:1px solid #c47869;background:linear-gradient(145deg,#6c282e,#342333);box-shadow:inset 0 1px 0 #ffd4b029,0 6px 20px #0003}
+.countdown .eyebrow{color:#ffe6ac}.countdown .digits{font-size:clamp(30px,3.7vw,46px)}.countdown .muted{color:#f5cfc8}
+.side{flex:1;min-height:0;border-color:#416e58;background:linear-gradient(145deg,#183e31,#102b2c)}
+.tabs{background:#0d3027;border-bottom-color:#416e58}
+#tab-updates:checked~.tabs label[for=tab-updates],#tab-city:checked~.tabs label[for=tab-city],#tab-demo:checked~.tabs label[for=tab-demo]{background:#be4249;color:#fff7e6;box-shadow:inset 0 0 0 1px #e39388}
+.side .row{border-color:#385b4e}
+.stats{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stats article{padding:8px 9px;border-radius:12px;border-color:#416f59;background:linear-gradient(140deg,#173f32,#10282f)}
+.stats article>span{font-size:9px;letter-spacing:.25px;white-space:normal}
+.stats strong{font-size:clamp(19px,2.3vw,29px);margin:4px 0}
+.stats small{font-size:10px}
+.stats article:nth-child(4){border-color:#c5776a;background:linear-gradient(145deg,#542c2e,#212b2d)}
+.stats article:nth-child(4) strong{color:#ffda96}
+.stats article:nth-child(5){background:linear-gradient(145deg,#1c6541,#142d2d)}
+.stats article:nth-child(6){border-color:#946847;background:linear-gradient(145deg,#553a27,#252b2c)}
+footer{grid-column:1/-1;grid-row:3;font-size:9px;color:#afc7ba}
+#santaDialog{background:linear-gradient(140deg,#23503b,#142a2c);border-color:#c59d69}
+.flake{color:#e7fff1a0}
+@media(max-width:850px) and (orientation:portrait){
+ header{padding:6px 12px 12px}.holiday-lights{left:10px;right:10px}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(140px,1.55fr) auto minmax(84px,.65fr) auto;gap:6px;padding:4px 9px max(5px,env(safe-area-inset-bottom))}
+ .rightcol{display:contents}
+ .countdown{grid-row:1;grid-column:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;padding:8px 12px;align-items:center}
+ .countdown .eyebrow{grid-column:1;grid-row:1;font-size:10px;letter-spacing:.5px}
+ .countdown .digits{grid-column:2;grid-row:1/3;font-size:clamp(25px,5.3vw,39px);margin:0}
+ .countdown #localLabel{grid-column:1;grid-row:2}
+ .countdown #localSchedule{display:none}
+ .mapcard{grid-row:2;grid-column:1}
+ .maphead{padding:7px 10px}
+ .mapfoot{gap:6px;padding:5px 8px}
+ .stats{grid-row:3;grid-column:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .stats article{padding:6px 8px}.stats strong{font-size:clamp(20px,3.5vw,28px);margin:3px 0}
+ .side{grid-row:4;grid-column:1;min-height:0}
+ footer{grid-row:5;grid-column:1;font-size:8px}
+}
+@media(max-width:480px) and (orientation:portrait){
+ .brand .logo{font-size:23px}.brand{font-size:16px}.header{padding:4px 9px 10px}
+ .countdown{padding:7px 9px}.countdown .eyebrow{font-size:8px}
+ .countdown .digits{font-size:27px}
+ .maphead{padding:5px 8px}.maphead h2{font-size:17px;margin:2px 0}.maphead .muted{font-size:9px}
+ .mapfoot{gap:4px;padding:4px 6px;font-size:8px}
+ .mapfoot button{min-height:27px;font-size:8px;padding:4px 5px}
+ .mapfoot #liveButton{margin-left:auto}
+ .stats article{padding:5px 6px}.stats article>span{font-size:7.5px;letter-spacing:0}.stats strong{font-size:18px;margin:2px 0}.stats small{font-size:8px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ header{padding:5px 12px 10px}.brand .logo{font-size:24px}.brand{font-size:17px}.brand small{font-size:8px}.badge{font-size:8px;padding:6px 8px}
+ main{grid-template-columns:minmax(0,1fr) minmax(215px,28%);grid-template-rows:minmax(0,1fr) auto auto;gap:6px;padding:3px 10px max(4px,env(safe-area-inset-bottom))}
+ .maphead{padding:6px 9px}.maphead h2{font-size:18px;margin:2px 0}.maphead .muted{font-size:10px}.maphead .eyebrow{font-size:9px}
+ .mapfoot{padding:4px 8px;gap:7px;font-size:10px}.mapfoot button{font-size:10px;padding:6px 8px}
+ .countdown{padding:8px 10px}.countdown .eyebrow{font-size:9px}.countdown .digits{font-size:30px}.countdown .muted{font-size:10px}
+ .rightcol{gap:6px}.tabs label{padding:6px 4px}.side-panels>.panel{padding:8px 10px}.side .panel h2{font-size:16px;margin:3px 0 5px}.side .row{padding:6px 0;font-size:11px}
+ .stats{gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}.stats article{padding:6px 7px}.stats article>span{font-size:8px}.stats strong{font-size:21px;margin:3px 0}.stats small{font-size:9px}
+ footer{font-size:8px}
+}
+@media(max-height:430px) and (orientation:landscape){
+ .countdown .digits{font-size:23px}.countdown #localSchedule{display:none}.countdown .muted{font-size:8px}
+ .maphead .eyebrow{display:none}.maphead h2{font-size:15px}.maphead .muted{font-size:8px}
+ .mapfoot button{font-size:8px;padding:3px 5px}.mapfoot{font-size:8px;padding:3px 6px}
+ .stats article{padding:4px}.stats strong{font-size:16px;margin:2px 0}.stats small{display:none}.stats article>span{font-size:7px;letter-spacing:0}
+}

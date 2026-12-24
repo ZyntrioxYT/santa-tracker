@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg", MIN = 60000;
 const year = new Date().getUTCFullYear();
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London";
-let selected = null, demo = null;
+let selected = null, demo = null, focus = false;
 const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
 const formatters = new Map();
 function formatter(zone,withDate=false) {
@@ -74,6 +74,10 @@ function positionSanta(a,b,t){
   }
   el.setAttribute("transform",`translate(${x} ${y})`);
   el.setAttribute("visibility","visible");
+  if(focus){
+    const w=440,h=255;
+    $("map").setAttribute("viewBox",Math.max(0,Math.min(1000-w,x-w/2))+" "+Math.max(0,Math.min(480-h,y-h/2))+" "+w+" "+h);
+  }
 }
 function remaining(ms){
   const sec=Math.max(0,Math.ceil(ms/1000)), h=Math.floor(sec/3600),m=Math.floor(sec/60)%60,s=sec%60;
@@ -178,6 +182,13 @@ function render(){
   }
 }
 function live(){demo=null;render()}
+function toggleFocus(){
+  focus=!focus;
+  $("focusSanta").textContent=focus?"🌍 World":"🔍 Focus";
+  $("focusSanta").setAttribute("aria-pressed",String(focus));
+  if(!focus)$("map").setAttribute("viewBox","0 0 1000 480");
+  render();
+}
 function init(){
   $("year").textContent=" • Christmas "+year;
   initMap();
@@ -186,13 +197,14 @@ function init(){
   $("autoButton").onclick=()=>{selected=null;$("citySearch").value="";$("cityResults").replaceChildren();render()};
   $("scrubber").addEventListener("input",e=>{demo=start+(end-start)*Number(e.target.value)/1000;render()});
   $("reset").onclick=live;$("liveButton").onclick=live;
+  $("focusSanta").onclick=toggleFocus;
   $("santaInfo").onclick=showIntel;
   $("santa").addEventListener("click",showIntel);
   $("santa").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showIntel()}});
   $("closeSanta").onclick=()=>$("santaDialog").close();
   $("santaDialog").addEventListener("click",e=>{if(e.target===$("santaDialog"))$("santaDialog").close()});
   for(let i=0;i<24;i++){
-    const flake=document.createElement("div");flake.className="flake";flake.textContent="·";flake.style.cssText=`left:${(i*23.9)%100}%;font-size:${12+i%5*3}px;animation-duration:${10+i%8}s;animation-delay:-${i%14}s`;$("snow").appendChild(flake);
+    const flake=document.createElement("div");flake.className="flake";flake.textContent=i%3===0?"❄":"·";flake.style.cssText=`left:${(i*23.9)%100}%;font-size:${12+i%5*3}px;animation-duration:${10+i%8}s;animation-delay:-${i%14}s`;$("snow").appendChild(flake);
   }
   render();setInterval(render,1000);
 }
