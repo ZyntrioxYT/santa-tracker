@@ -213,7 +213,7 @@ function render(){
   const t=demo??Date.now(), index=route.findIndex(c=>c.t>t), nextIndex=index===-1?route.length:index;
   const prev=route[nextIndex-1], next=route[nextIndex], count=nextIndex;
   const position=sleighPosition(prev,next,t);
-  metrics(t);renderReindeer(t);updateSleigh(t,prev,next,position);if($("santaDialog").open)renderIntel(t,prev,next);
+  metrics(t);renderReindeer(t);if($("santaDialog").open)renderIntel(t,prev,next);
   $("liveBadge").innerHTML=demo===null?"<i></i> LIVE SIMULATION":"<i></i> DEMO TIME";
   const heading=santaActivity(position,next);
   if($("current").textContent!==heading)$("current").textContent=heading;
@@ -260,7 +260,7 @@ function toggleFocus(){
 }
 function init(){
   $("year").textContent=" • Christmas "+year;
-  initMap();initSleigh();
+  initMap();
   $("citySearch").addEventListener("input",showSearch);
   $("londonButton").onclick=()=>chooseCity(route.find(c=>c.name==="London"));
   $("autoButton").onclick=()=>{selected=null;$("citySearch").value="";$("cityResults").replaceChildren();render()};
