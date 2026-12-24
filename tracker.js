@@ -79,7 +79,7 @@ function remaining(ms){
   return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
 }
 function chooseCity(city){
-  selected=city;$("citySearch").value=city.name;$("cityResults").replaceChildren();
+  selected=city;const tab=$("tab-city");if(tab)tab.checked=true;$("citySearch").value=city.name;$("cityResults").replaceChildren();
   render();
 }
 function showSearch(){
