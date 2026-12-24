@@ -182,3 +182,48 @@ footer{grid-column:1/-1;grid-row:3;font-size:9px;color:#afc7ba}
  .mapfoot button{font-size:8px;padding:3px 5px}.mapfoot{font-size:8px;padding:3px 6px}
  .stats article{padding:4px}.stats strong{font-size:16px;margin:2px 0}.stats small{display:none}.stats article>span{font-size:7px;letter-spacing:0}
 }
+
+/* Evenly spaced radar controls, with real hanging bulbs rather than cut-off dots. */
+header{padding-bottom:31px}
+.holiday-lights{height:29px;bottom:0;left:18px;right:18px;border:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2229%22%20viewBox%3D%220%200%20120%2029%22%3E%3Cpath%20d%3D%22M0%203%20Q30%2014%2060%203%20Q90%2014%20120%203%22%20fill%3D%22none%22%20stroke%3D%22%23759b83%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22M15%208v4%22%20stroke%3D%22%2380aa8d%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%2212.5%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%223.5%22%20rx%3D%221%22%20fill%3D%22%236b9577%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2217%22%20rx%3D%225%22%20ry%3D%227%22%20fill%3D%22%23ff696b%22%20opacity%3D%22.19%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2217%22%20rx%3D%223.8%22%20ry%3D%225.5%22%20fill%3D%22%23ff696b%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2215%22%20rx%3D%221%22%20ry%3D%221.8%22%20fill%3D%22white%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M45%208v7%22%20stroke%3D%22%2380aa8d%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%2242.5%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%223.5%22%20rx%3D%221%22%20fill%3D%22%236b9577%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%225%22%20ry%3D%227%22%20fill%3D%22%23ffde83%22%20opacity%3D%22.19%22%2F%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%223.8%22%20ry%3D%225.5%22%20fill%3D%22%23ffde83%22%2F%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2218%22%20rx%3D%221%22%20ry%3D%221.8%22%20fill%3D%22white%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M75%208v4%22%20stroke%3D%22%2380aa8d%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%2272.5%22%20y%3D%2211%22%20width%3D%225%22%20height%3D%223.5%22%20rx%3D%221%22%20fill%3D%22%236b9577%22%2F%3E%3Cellipse%20cx%3D%2275%22%20cy%3D%2217%22%20rx%3D%225%22%20ry%3D%227%22%20fill%3D%22%2382efad%22%20opacity%3D%22.19%22%2F%3E%3Cellipse%20cx%3D%2275%22%20cy%3D%2217%22%20rx%3D%223.8%22%20ry%3D%225.5%22%20fill%3D%22%2382efad%22%2F%3E%3Cellipse%20cx%3D%2274%22%20cy%3D%2215%22%20rx%3D%221%22%20ry%3D%221.8%22%20fill%3D%22white%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M105%208v7%22%20stroke%3D%22%2380aa8d%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%22102.5%22%20y%3D%2214%22%20width%3D%225%22%20height%3D%223.5%22%20rx%3D%221%22%20fill%3D%22%236b9577%22%2F%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2220%22%20rx%3D%225%22%20ry%3D%227%22%20fill%3D%22%23b8adff%22%20opacity%3D%22.19%22%2F%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2220%22%20rx%3D%223.8%22%20ry%3D%225.5%22%20fill%3D%22%23b8adff%22%2F%3E%3Cellipse%20cx%3D%22104%22%20cy%3D%2218%22%20rx%3D%221%22%20ry%3D%221.8%22%20fill%3D%22white%22%20opacity%3D%22.65%22%2F%3E%3C%2Fsvg%3E");background-repeat:repeat-x;background-size:120px 29px;background-position:left top;filter:drop-shadow(0 0 3px #ffe3a75c)}
+.mapfoot{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}
+.map-legend{display:flex;gap:9px;align-items:center;flex:0 0 auto;white-space:nowrap}
+.map-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:0 1 330px;min-width:0;margin-left:auto;align-items:center}
+.mapfoot .map-controls button{margin:0;min-width:0;min-height:32px;width:100%;padding:6px;text-align:center;white-space:nowrap;line-height:1.1}
+@media(max-width:850px) and (orientation:portrait){
+ header{padding-bottom:31px}.holiday-lights{left:11px;right:11px}
+ .mapfoot{gap:8px}
+ .map-controls{flex:1;max-width:460px;gap:5px}
+ .map-legend{gap:6px}
+}
+@media(max-width:480px) and (orientation:portrait){
+ header{padding:5px 10px 31px}
+ .mapfoot{gap:6px;padding:5px 6px}
+ .map-legend{gap:5px;font-size:9px}
+ .map-controls{gap:4px}
+ .mapfoot .map-controls button{font-size:9px;min-height:31px;padding:5px 2px}
+}
+@media(max-width:350px) and (orientation:portrait){
+ .mapfoot{display:grid;grid-template-columns:1fr;gap:4px}
+ .map-legend{justify-content:center}
+ .map-controls{margin:0;width:100%;max-width:none}
+}
+@media(max-height:650px) and (orientation:landscape){
+ header{padding-bottom:29px}.holiday-lights{height:27px;background-size:112px 27px}
+ .map-controls{flex:0 1 290px;gap:5px}
+ .mapfoot .map-controls button{font-size:10px;min-height:28px;padding:5px 3px}
+}
+@media(max-height:430px) and (orientation:landscape){
+ header{padding-bottom:22px}.holiday-lights{height:20px;background-size:92px 22px}
+ .map-controls{flex:0 1 255px;gap:4px}
+ .mapfoot .map-controls button{min-height:26px;font-size:8px}
+}
+
+/* Snow remains visible on tablet and reduced-motion devices. */
+#snow{display:block;pointer-events:none}
+.flake{top:0;line-height:1;color:#e4f9ff;opacity:.65;will-change:transform;text-shadow:0 0 4px #c6ecff5c}
+@media(prefers-reduced-motion:reduce){
+ #snow{display:block}
+ .flake{top:var(--snow-top,12%);animation:none!important;transform:none!important;opacity:.38;will-change:auto}
+}
+@media(min-width:650px){.flake{opacity:.78}}

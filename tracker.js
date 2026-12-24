@@ -203,8 +203,8 @@ function init(){
   $("santa").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showIntel()}});
   $("closeSanta").onclick=()=>$("santaDialog").close();
   $("santaDialog").addEventListener("click",e=>{if(e.target===$("santaDialog"))$("santaDialog").close()});
-  for(let i=0;i<24;i++){
-    const flake=document.createElement("div");flake.className="flake";flake.textContent=i%3===0?"❄":"·";flake.style.cssText=`left:${(i*23.9)%100}%;font-size:${12+i%5*3}px;animation-duration:${10+i%8}s;animation-delay:-${i%14}s`;$("snow").appendChild(flake);
+  for(let i=0;i<40;i++){
+    const flake=document.createElement("div");flake.className="flake";flake.textContent=i%3===0?"❄":"•";flake.style.cssText=`left:${(i*23.9)%100}%;--snow-top:${(i*17.7+8)%100}%;font-size:${i%3===0?12+i%4*2:4+i%4*2}px;animation-duration:${12+i%9}s;animation-delay:-${(i*3.17)%(12+i%9)}s`;$("snow").appendChild(flake);
   }
   render();setInterval(render,1000);
 }
