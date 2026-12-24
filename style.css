@@ -227,3 +227,21 @@ header{padding-bottom:31px}
  .flake{top:var(--snow-top,12%);animation:none!important;transform:none!important;opacity:.38;will-change:auto}
 }
 @media(min-width:650px){.flake{opacity:.78}}
+
+/* Reindeer team leaderboard and cumulative fictional snack energy. */
+#tab-reindeer:checked~.tabs label[for=tab-reindeer]{background:#be4249;color:#fff7e6;box-shadow:inset 0 0 0 1px #e39388}
+#tab-reindeer:focus-visible~.tabs label[for=tab-reindeer]{outline:2px solid white;outline-offset:-2px}
+#tab-reindeer:checked~.side-panels>.reindeerpanel{display:block}
+.reindeer-lead{border:1px solid #b3945b;background:linear-gradient(130deg,#634721,#2b3930);padding:9px 11px;border-radius:10px;margin:8px 0}
+.reindeer-lead>span{display:block;font-size:9px;letter-spacing:.7px;color:#ffe3a4;font-weight:850}
+.reindeer-lead>strong{display:block;font-size:22px;color:#ffe3a4;margin:3px 0 1px}
+.reindeer-lead>small{font-size:10px;color:#d9d6b5}
+.reindeer-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;border-bottom:1px solid #385b4e;padding:8px 0;font-size:13px}
+.reindeer-rank{text-align:center;color:var(--muted);font-weight:800}
+.reindeer-detail{min-width:0}.reindeer-detail strong{display:block;font-size:12px}
+.reindeer-meter{height:4px;background:#294d40;border-radius:5px;margin-top:5px;overflow:hidden}.reindeer-meter i{height:100%;display:block;background:linear-gradient(90deg,#76dba3,#ffe4a1);border-radius:5px}
+.reindeer-points{font-size:12px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.reindeer-note{font-size:10px;line-height:1.35}
+#calories{color:#ffd5af;font-weight:750;letter-spacing:-.25px}
+@media(max-width:480px) and (orientation:portrait){.tabs{gap:3px}.tabs label{padding:7px 2px;font-size:10px}.reindeer-lead{padding:6px 9px;margin:4px 0 6px}.reindeer-lead>strong{font-size:17px}.reindeer-row{padding:5px 0;font-size:11px}.reindeer-meter{height:3px;margin-top:3px}}
+@media(max-height:650px) and (orientation:landscape){.tabs{gap:2px}.tabs label{font-size:9px;padding:6px 2px}.reindeer-lead{padding:6px 8px;margin:5px 0}.reindeer-lead>strong{font-size:17px}.reindeer-row{padding:5px 0;gap:5px}}

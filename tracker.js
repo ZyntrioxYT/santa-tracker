@@ -4,6 +4,8 @@ const NS = "http://www.w3.org/2000/svg", MIN = 60000;
 const year = new Date().getUTCFullYear();
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/London";
 let selected = null, demo = null, focus = false;
+const KCAL_PER_PIE=230;
+const REINDEER=["Rudolph","Dasher","Dancer","Prancer","Vixen","Comet","Cupid","Donner","Blitzen"];
 const compact = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
 const formatters = new Map();
 function formatter(zone,withDate=false) {
@@ -112,11 +114,48 @@ function metrics(t){
   const fraction=Math.max(0,Math.min(1,(t-start)/(end-start)));
   const gifts=Math.floor(2400000000*fraction);
   const pies=Math.floor(125000*fraction);
+  const calories=pies*KCAL_PER_PIE;
+  $("calories").textContent="≈ "+calories.toLocaleString("en-GB")+" kcal";
+  $("calories").title=calories.toLocaleString("en-GB")+" kcal (assumed 230 kcal per pie)";
   const elves=t<start?1200000:t>=end?0:Math.floor(1200000*(1-fraction)+12000*Math.sin(fraction*Math.PI)**2);
   for(const [id,value] of [["gifts",gifts],["elves",elves],["pies",pies]]){
     $(id).textContent=compact.format(value);
     $(id).title=value.toLocaleString("en-GB")+" (simulated estimate)";
   }
+}
+function reindeerScores(t){
+  const seconds=Math.max(0,Math.min(end-start,t-start))/1000;
+  return REINDEER.map((name,i)=>{
+    const rate=1.08+(i%4)*.014+(i===0?.025:0);
+    const angle=i*1.7;
+    const work=Math.max(0,Math.floor(rate*seconds+4000*.28*(Math.cos(angle)-Math.cos(seconds/4000+angle))));
+    return {name,work};
+  }).sort((a,b)=>b.work-a.work);
+}
+let previousRanks="";
+function renderReindeer(t){
+  const scores=reindeerScores(t),leader=scores[0],board=$("reindeerBoard");
+  $("reindeerLeader").textContent=leader.name;
+  $("reindeerLeadScore").textContent=leader.work.toLocaleString("en-GB")+" effort points";
+  const ranks=scores.map(r=>r.name).join("|");
+  if(ranks!==previousRanks){
+    board.replaceChildren();
+    scores.forEach((r,i)=>{
+      const row=document.createElement("div");row.className="reindeer-row";row.dataset.name=r.name;
+      const rank=document.createElement("span");rank.className="reindeer-rank";rank.textContent=i<3?["🥇","🥈","🥉"][i]:String(i+1);
+      const name=document.createElement("strong");name.textContent=r.name;
+      const meter=document.createElement("div");meter.className="reindeer-meter";meter.appendChild(document.createElement("i"));
+      const pts=document.createElement("span");pts.className="reindeer-points";
+      const detail=document.createElement("div");detail.className="reindeer-detail";detail.append(name,meter);
+      row.append(rank,detail,pts);board.appendChild(row);
+    });
+    previousRanks=ranks;
+  }
+  scores.forEach((r,i)=>{
+    const row=board.children[i];
+    row.querySelector(".reindeer-points").textContent=r.work.toLocaleString("en-GB");
+    row.querySelector(".reindeer-meter i").style.width=(leader.work?r.work/leader.work*100:0)+"%";
+  });
 }
 function sleighPosition(a,b,t){
   if(!a)return {lat:85,lon:0,city:null,inTransit:false};
@@ -151,7 +190,7 @@ function render(){
   const t=demo??Date.now(), index=route.findIndex(c=>c.t>t), nextIndex=index===-1?route.length:index;
   const prev=route[nextIndex-1], next=route[nextIndex], count=nextIndex;
   const position=sleighPosition(prev,next,t);
-  metrics(t);if($("santaDialog").open)renderIntel(t,prev,next);
+  metrics(t);renderReindeer(t);if($("santaDialog").open)renderIntel(t,prev,next);
   $("liveBadge").innerHTML=demo===null?"<i></i> LIVE SIMULATION":"<i></i> DEMO TIME";
   $("current").textContent=!prev?"Preparing at the North Pole":!next?"Mission complete!":position.inTransit?"Flying to "+next.name:"Near "+position.city.name;
   $("currentTime").textContent=prev?"Last stop: "+prev.country+" • "+localTime(t,prev.zone)+" local time":"First delivery: "+localTime(start,deviceZone,true)+" your time";
