@@ -245,3 +245,27 @@ header{padding-bottom:31px}
 #calories{color:#ffd5af;font-weight:750;letter-spacing:-.25px}
 @media(max-width:480px) and (orientation:portrait){.tabs{gap:3px}.tabs label{padding:7px 2px;font-size:10px}.reindeer-lead{padding:6px 9px;margin:4px 0 6px}.reindeer-lead>strong{font-size:17px}.reindeer-row{padding:5px 0;font-size:11px}.reindeer-meter{height:3px;margin-top:3px}}
 @media(max-height:650px) and (orientation:landscape){.tabs{gap:2px}.tabs label{font-size:9px;padding:6px 2px}.reindeer-lead{padding:6px 8px;margin:5px 0}.reindeer-lead>strong{font-size:17px}.reindeer-row{padding:5px 0;gap:5px}}
+
+/* One natural document scroll surface, not a tiny independently scrolling panel.
+   On narrow screens the dashboard stays compact and each tab expands to full height. */
+html{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
+body{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+main{flex:1;min-height:0;grid-template-rows:minmax(clamp(240px,calc(100dvh - 205px),920px),auto) auto auto}
+.rightcol{min-height:0}
+.side{flex:1 0 auto;overflow:visible}
+.side-panels{flex:1 0 auto;min-height:0;overflow:visible;overscroll-behavior:auto;scrollbar-width:auto}
+.side .results{max-height:none;overflow:visible}
+.side>.tabs{border-radius:17px 17px 0 0}
+@media(max-width:850px) and (orientation:portrait){
+ main{grid-template-rows:auto auto auto auto auto;grid-auto-rows:auto;flex:1 0 auto}
+ .mapcard{height:clamp(235px,43dvh,535px);min-height:0}
+ .side{min-height:0;flex:none}
+ .side>.tabs{position:sticky;top:0;z-index:4;border-radius:12px 12px 0 0}
+ .side-panels>.panel{padding-bottom:12px}
+}
+@media(max-height:650px) and (orientation:landscape){
+ main{grid-template-rows:minmax(clamp(195px,calc(100dvh - 165px),500px),auto) auto auto}
+}
+@media(max-height:460px) and (orientation:portrait){
+ main{height:auto;flex:1 0 auto}
+}
