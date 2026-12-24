@@ -65,13 +65,22 @@ function initMap(){
     city.dot.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseCity(city)}});
   }
 }
+// Each scheduled arrival includes a short, simulated chimney stop before takeoff.
+function chimneyDuration(a,b){
+  return b?Math.min(60000,(b.t-a.t)*.18):60000;
+}
+function travelRatio(a,b,t){
+  if(!b)return 0;
+  const dwell=chimneyDuration(a,b);
+  return Math.max(0,Math.min(1,(t-a.t-dwell)/(b.t-a.t-dwell)));
+}
 function positionSanta(a,b,t){
   const el=$("santa");
   let [x,y]=project(a.lat,a.lon);
   if(b){
     const [nx,ny]=project(b.lat,b.lon);
     let dx=nx-x;if(dx>500)dx-=1000;if(dx< -500)dx+=1000;
-    const ratio=Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t)));
+    const ratio=travelRatio(a,b,t);
     x=(x+dx*ratio+1000)%1000;y+=(ny-y)*ratio;
   }
   el.setAttribute("transform",`translate(${x} ${y})`);
@@ -163,21 +172,29 @@ function renderReindeer(t){
   });
 }
 function sleighPosition(a,b,t){
-  if(!a)return {lat:85,lon:0,city:null,inTransit:false};
-  if(!b)return {lat:a.lat,lon:a.lon,city:a,inTransit:false};
-  const ratio=Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t)));
+  if(!a)return {lat:85,lon:0,city:null,inTransit:false,activity:"preparing"};
+  if(!b)return {lat:a.lat,lon:a.lon,city:a,inTransit:false,activity:t-a.t<chimneyDuration(a,b)?"chimney":"complete"};
+  const ratio=travelRatio(a,b,t);
   let delta=b.lon-a.lon;
   if(delta>180)delta-=360;
   if(delta< -180)delta+=360;
-  return {lat:a.lat+(b.lat-a.lat)*ratio,lon:((a.lon+delta*ratio+540)%360)-180,city:ratio<.5?a:b,inTransit:ratio>.06&&ratio<.94};
+  return {lat:a.lat+(b.lat-a.lat)*ratio,lon:((a.lon+delta*ratio+540)%360)-180,city:ratio<.5?a:b,inTransit:ratio>0,activity:ratio>0?"flying":"chimney"};
+}
+function santaActivity(position,next){
+  switch(position.activity){
+    case "chimney": return "🏠 In a chimney · "+position.city.name;
+    case "flying": return "🛷 Flying to "+next.name;
+    case "complete": return "🎄 Mission complete!";
+    default: return "🎅 Preparing at the North Pole";
+  }
 }
 function coordinate(value,positive,negative){
   return Math.abs(value).toFixed(1)+"° "+(value>=0?positive:negative);
 }
 function renderIntel(t,prev,next){
   const position=sleighPosition(prev,next,t),city=position.city,zone=city?.zone??"UTC";
-  $("santaDialogTitle").textContent=city?(position.inTransit?"Sleigh in transit":"Near "+city.name):"North Pole";
-  $("santaWhere").textContent=!prev?"Santa is preparing to depart.":!next?"The route is complete. Santa’s heading home.":"Flying from "+prev.name+" toward "+next.name+".";
+  $("santaDialogTitle").textContent=santaActivity(position,next);
+  $("santaWhere").textContent=position.activity==="chimney"?"Santa is delivering presents down a chimney in "+city.name+"!":position.activity==="flying"?"Flying from "+prev.name+" toward "+next.name+".":position.activity==="complete"?"The route is complete. Santa’s heading home.":"Santa is preparing to depart.";
   $("intelCity").textContent=city?.name??"North Pole";
   $("intelCountry").textContent=city?.country??"Arctic";
   $("intelLocal").textContent=localTime(t,zone,true);
@@ -198,7 +215,9 @@ function render(){
   const position=sleighPosition(prev,next,t);
   metrics(t);renderReindeer(t);updateSleigh(t,prev,next,position);if($("santaDialog").open)renderIntel(t,prev,next);
   $("liveBadge").innerHTML=demo===null?"<i></i> LIVE SIMULATION":"<i></i> DEMO TIME";
-  $("current").textContent=!prev?"Preparing at the North Pole":!next?"Mission complete!":position.inTransit?"Flying to "+next.name:"Near "+position.city.name;
+  const heading=santaActivity(position,next);
+  if($("current").textContent!==heading)$("current").textContent=heading;
+  $("current").dataset.activity=position.activity;
   $("currentTime").textContent=prev?"Last stop: "+prev.country+" • "+localTime(t,prev.zone)+" local time":"First delivery: "+localTime(start,deviceZone,true)+" your time";
   $("next").textContent=next?next.name:"North Pole";
   $("nextTime").textContent=next?remaining(next.t-t)+" to next stop":"Merry Christmas!";

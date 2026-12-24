@@ -294,3 +294,9 @@ main{flex:1;min-height:0;grid-template-rows:minmax(clamp(240px,calc(100dvh - 205
 @media(max-height:650px) and (orientation:landscape){.tabs label{font-size:8px;padding:6px 1px}.camera-hud{font-size:8px}.cam-status{font-size:7px}}
 .camera-actions{flex-wrap:wrap;justify-content:flex-start;gap:6px}.camera-actions .muted{flex-basis:100%;text-align:left}.camera-actions button{flex:1;white-space:nowrap}
 #camDialog .dialog-head{flex-wrap:wrap}#camDialog .dialog-head h2{margin-right:auto}
+
+/* Live activity is in the existing map heading, avoiding extra screen height. */
+#current[data-activity="chimney"]{color:#ffdf96}
+#current[data-activity="flying"]{color:#a6efc3}
+#current[data-activity="complete"]{color:#ffdf96}
+.maphead>div:first-child{min-width:0;overflow-wrap:anywhere}

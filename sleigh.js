@@ -14,7 +14,7 @@ function updateSleigh(t,prev,next,position){
   const city=position.city;
   document.getElementById("camTime").textContent=localTime(t,city?.zone??"UTC",true);
   document.getElementById("camLoc").textContent=city?city.name+", "+city.country:"North Pole";
-  document.getElementById("camStatus").textContent=!prev?"PREPARING FOR TAKEOFF":!next?"MISSION COMPLETE":position.inTransit?"IN FLIGHT • NEXT: "+next.name.toUpperCase():"DELIVERING PRESENTS";
+  document.getElementById("camStatus").textContent=position.activity==="chimney"?"IN A CHIMNEY":position.activity==="flying"?"FLYING • NEXT: "+next.name.toUpperCase():position.activity==="complete"?"MISSION COMPLETE":"PREPARING FOR TAKEOFF";
   if(!camMotion&&cameraVisible())drawSleigh(0);
 }
 function renderPhotos(city){
