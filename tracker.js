@@ -185,6 +185,7 @@ function renderIntel(t,prev,next){
   $("intelCoords").textContent=coordinate(position.lat,"N","S")+", "+coordinate(position.lon,"E","W");
   $("intelNext").textContent=next?.name??"Home!";
   $("intelEta").textContent=next?remaining(next.t-t)+" until arrival":"All deliveries complete";
+  renderPhotos(city);
   $("intelFact").textContent=city?"Local Christmas Eve arrival: "+localTime(city.t,zone,true)+". Time zone "+zone.replaceAll("_"," ")+".":"The journey starts at the first local Christmas Eve night on Earth.";
 }
 function showIntel(){
@@ -195,7 +196,7 @@ function render(){
   const t=demo??Date.now(), index=route.findIndex(c=>c.t>t), nextIndex=index===-1?route.length:index;
   const prev=route[nextIndex-1], next=route[nextIndex], count=nextIndex;
   const position=sleighPosition(prev,next,t);
-  metrics(t);renderReindeer(t);if($("santaDialog").open)renderIntel(t,prev,next);
+  metrics(t);renderReindeer(t);updateSleigh(t,prev,next,position);if($("santaDialog").open)renderIntel(t,prev,next);
   $("liveBadge").innerHTML=demo===null?"<i></i> LIVE SIMULATION":"<i></i> DEMO TIME";
   $("current").textContent=!prev?"Preparing at the North Pole":!next?"Mission complete!":position.inTransit?"Flying to "+next.name:"Near "+position.city.name;
   $("currentTime").textContent=prev?"Last stop: "+prev.country+" • "+localTime(t,prev.zone)+" local time":"First delivery: "+localTime(start,deviceZone,true)+" your time";
@@ -235,7 +236,7 @@ function toggleFocus(){
 }
 function init(){
   $("year").textContent=" • Christmas "+year;
-  initMap();
+  initMap();initSleigh();
   $("citySearch").addEventListener("input",showSearch);
   $("londonButton").onclick=()=>chooseCity(route.find(c=>c.name==="London"));
   $("autoButton").onclick=()=>{selected=null;$("citySearch").value="";$("cityResults").replaceChildren();render()};

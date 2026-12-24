@@ -269,3 +269,28 @@ main{flex:1;min-height:0;grid-template-rows:minmax(clamp(240px,calc(100dvh - 205
 @media(max-height:460px) and (orientation:portrait){
  main{height:auto;flex:1 0 auto}
 }
+
+/* Sleigh camera tab and freely licensed place photography. */
+#tab-cam:checked~.tabs label[for=tab-cam]{background:#be4249;color:#fff7e6;box-shadow:inset 0 0 0 1px #e39388}
+#tab-cam:focus-visible~.tabs label[for=tab-cam]{outline:2px solid white;outline-offset:-2px}
+#tab-cam:checked~.side-panels>.campanel{display:block}
+.tabs label{font-size:10px;gap:0;padding-left:2px;padding-right:2px}
+.camera-frame{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid #618e82;border-radius:12px;background:#07192d;box-shadow:0 7px 20px #0004}
+.camera-frame canvas{width:100%;height:100%;display:block}
+.camera-hud{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;gap:4px;padding:6px 7px;pointer-events:none;font-size:9px;color:#f1f9ff;text-shadow:0 1px 3px #000}
+.cam-live{color:#ffb4bb;font-weight:850;padding:3px 6px;border-radius:5px;background:#5d1629cc;justify-self:start}
+#camTime{padding:3px 4px;background:#102332b8;border-radius:4px}
+.cam-loc{grid-row:3;font-weight:800;padding:5px;background:#07192ddd;border-radius:4px}
+.cam-status{grid-row:3;align-self:end;justify-self:end;text-align:right;max-width:180px;font-weight:800;color:#ffe5a1;font-size:8px;padding:5px;background:#07192ddd;border-radius:4px}
+.camera-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}.camera-actions .muted{font-size:10px;text-align:right}
+#camDialog{width:min(95vw,960px);max-height:94dvh;padding:17px;overflow:auto;background:#0d282e;color:white;border:1px solid #709d85;border-radius:16px}
+#camDialog::backdrop{background:#03111cde;backdrop-filter:blur(3px)}
+#camDialog .camera-hud{font-size:13px;padding:12px}#camDialog .cam-status{font-size:12px;max-width:300px}
+.place-gallery{margin:14px 0}.place-gallery h3{color:var(--gold);font-size:16px;margin:0 0 8px}.place-gallery a{color:#b5efcb}
+.place-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.place-photo-grid figure{margin:0;border:1px solid #406857;background:#102d31;border-radius:9px;overflow:hidden;min-width:0}
+.place-photo-grid figure>a{display:block;text-decoration:none}.place-photo-grid img{width:100%;height:110px;object-fit:cover;display:block}.place-photo-grid figcaption{padding:6px;line-height:1.2}.place-photo-grid figcaption span{display:block;font-size:11px;font-weight:800;overflow-wrap:anywhere}.place-photo-grid figcaption small{display:block;margin-top:4px;font-size:9px;overflow-wrap:anywhere}
+@media(max-width:480px) and (orientation:portrait){.tabs label{font-size:9px;padding:7px 1px}.place-photo-grid img{height:94px}.camera-actions{margin:7px 0 0}.camera-hud{font-size:8px}}
+@media(max-height:650px) and (orientation:landscape){.tabs label{font-size:8px;padding:6px 1px}.camera-hud{font-size:8px}.cam-status{font-size:7px}}
+.camera-actions{flex-wrap:wrap;justify-content:flex-start;gap:6px}.camera-actions .muted{flex-basis:100%;text-align:left}.camera-actions button{flex:1;white-space:nowrap}
+#camDialog .dialog-head{flex-wrap:wrap}#camDialog .dialog-head h2{margin-right:auto}
