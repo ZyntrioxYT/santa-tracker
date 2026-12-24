@@ -4,6 +4,10 @@ let camState={t:Date.now(),prev:null,next:null,position:{lat:85,lon:0,city:null}
 let photoCity="", lastFrame=0, animationId=0;
 const slowMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
 let camMotion=!slowMotion.matches;
+const santaFace=new Image();
+santaFace.src="santa-cam.jpg?v=1";
+santaFace.onload=()=>drawSleigh(performance.now()/1000);
+
 const canvas=()=>document.getElementById("sleightv");
 function updateSleigh(t,prev,next,position){
   camState={t,prev,next,position};
@@ -113,7 +117,7 @@ function drawReindeer(ctx,x,y,scale,t,phase,redNose=false){
   if(redNose){ctx.shadowBlur=15;ctx.shadowColor="#ff302d";fillEllipse(ctx,0,-31,5,5,"#ff5148");ctx.shadowBlur=0}
   ctx.restore();
 }
-function drawSleigh(ts){
+function drawIllustration(ts){
   const cn=canvas();if(!cn)return;const ctx=cn.getContext("2d"),w=cn.width,h=cn.height;
   const t=camMotion?ts:0,lat=camState.position.lat,lon=camState.position.lon;
   drawSky(ctx,w,h,t,lat);drawLand(ctx,w,h,t,lat,lon);
@@ -128,4 +132,42 @@ function drawSleigh(ts){
   ctx.fillStyle="#64172a";ctx.beginPath();ctx.moveTo(0,h-64);ctx.quadraticCurveTo(w*.12,h-100,w*.28,h-58);ctx.quadraticCurveTo(w/2,h-27,w*.72,h-58);ctx.quadraticCurveTo(w*.88,h-100,w,h-64);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fill();
   ctx.strokeStyle="#ffd48e";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,h-64);ctx.quadraticCurveTo(w*.12,h-100,w*.28,h-58);ctx.quadraticCurveTo(w/2,h-27,w*.72,h-58);ctx.quadraticCurveTo(w*.88,h-100,w,h-64);ctx.stroke();
   for(let i=0;i<42;i++){const x=(rnd(i+91)*w-t*34+w*100)%w,y=(rnd(i+213)*h+t*(20+i%7*6))%h;ctx.globalAlpha=.45;fillEllipse(ctx,x,y,1.1+i%3*.6,1.1+i%3*.6,"#effaff")}ctx.globalAlpha=1;
+}
+
+
+// A photographic fictional Santa-facing action camera, with subtle live camera bob,
+// shifting light and drifting snow. The photo itself is an AI-generated still.
+function drawSleigh(ts){
+  const cn=canvas();if(!cn)return;
+  const ctx=cn.getContext("2d"),w=cn.width,h=cn.height;
+  const t=camMotion?ts:0;
+  if(!santaFace.complete||!santaFace.naturalWidth){
+    ctx.fillStyle="#071a2c";ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="#ffe4a1";ctx.font="bold 24px system-ui";ctx.textAlign="center";
+    ctx.fillText("Connecting to Santa Cam…",w/2,h/2);ctx.textAlign="start";return;
+  }
+  const iw=santaFace.naturalWidth,ih=santaFace.naturalHeight;
+  const scale=Math.max(w/iw,h/ih)*1.045;
+  const dw=iw*scale,dh=ih*scale;
+  const bobX=Math.sin(t*1.15)*3.3+Math.sin(t*2.4)*.75;
+  const bobY=Math.sin(t*1.8)*2.6+Math.sin(t*.6)*1.2;
+  ctx.fillStyle="#091721";ctx.fillRect(0,0,w,h);
+  ctx.drawImage(santaFace,(w-dw)/2+bobX,(h-dh)/2+bobY,dw,dh);
+  const pulse=.025+.014*Math.sin(t*1.17);
+  ctx.fillStyle="rgba(255,188,105,"+pulse+")";ctx.fillRect(0,0,w,h);
+  // Snow rides past the lens in three depth layers; no endless flashes.
+  for(let i=0;i<65;i++){
+    const depth=.35+rnd(i+17)*1.4;
+    const rawX=rnd(i+227)*(w+120)-t*(23+depth*31);
+    const x=((rawX%(w+120))+(w+120))%(w+120)-60;
+    const rawY=rnd(i+887)*(h+100)+t*(11+depth*19);
+    const y=((rawY%(h+100))+(h+100))%(h+100)-50;
+    ctx.globalAlpha=.20+depth*.19;
+    fillEllipse(ctx,x,y,depth*1.4,depth*.94,"#f8fdff");
+  }
+  ctx.globalAlpha=1;
+  const vignette=ctx.createRadialGradient(w*.5,h*.48,w*.25,w*.5,h*.52,w*.67);
+  vignette.addColorStop(0,"#00000000");
+  vignette.addColorStop(1,"#00000030");
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
 }
