@@ -133,7 +133,12 @@ function reindeerScores(t){
   }).sort((a,b)=>b.work-a.work);
 }
 let previousRanks="";
+function poopKg(t){
+  const hours=Math.max(0,Math.min(end-start,t-start))/3600000;
+  return hours*REINDEER.length*.45;
+}
 function renderReindeer(t){
+  $("poopTotal").textContent=poopKg(t).toFixed(2)+" kg";
   const scores=reindeerScores(t),leader=scores[0],board=$("reindeerBoard");
   $("reindeerLeader").textContent=leader.name;
   $("reindeerLeadScore").textContent=leader.work.toLocaleString("en-GB")+" effort points";
